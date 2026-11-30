@@ -16,9 +16,10 @@ cp -avf "/ctx/system_files"/. /
 # Waydroid RPM, so they are cleaned up separately below.
 dnf5 remove -y waydroid
 
-# PortProtonQt is distributed through COPR. Keep the repository disabled in
-# the finished image; it is enabled again on every image build.
+# PortProtonQt and Helium are distributed through COPR. Enable their
+# repositories for the build and disable them in the finished image.
 dnf5 -y copr enable boria138/portproton
+dnf5 -y copr enable imput/helium
 
 # Install the latest official Discord RPM.
 DISCORD_RPM=$(mktemp --suffix=.rpm)
@@ -49,7 +50,6 @@ dnf5 install -y \
 # finished image and are enabled only for this transaction.
 dnf5 install -y \
 	--enable-repo=brave-browser,code,docker-ce-stable \
-	brave-browser \
 	brave-origin \
 	ckb-next \
 	code \
@@ -63,6 +63,7 @@ dnf5 install -y \
 	fontconfig \
 	google-carlito-fonts \
 	google-crosextra-caladea-fonts \
+	helium-bin \
 	jq \
 	julietaula-montserrat-fonts \
 	liberation-fonts-all \
@@ -195,6 +196,7 @@ if [[ -f /etc/sane.d/dll.d/airscan ]]; then
 fi
 
 dnf5 -y copr disable boria138/portproton
+dnf5 -y copr disable imput/helium
 
 ### Firefox hardware video decoding on NVIDIA
 
@@ -209,14 +211,6 @@ export MOZ_DISABLE_RDD_SANDBOX="${MOZ_DISABLE_RDD_SANDBOX:-1}"' \
 	/usr/bin/firefox
 bash -n /usr/bin/firefox
 grep -qF 'improved-distro: NVDEC' /usr/bin/firefox
-
-### KDE Plasma defaults
-
-# Single copy of the panel layout in /usr/share/ublue-os/plasma, used both for
-# new users and by `ujust restore-panels`.
-install -Dm0644 -t /etc/skel/.config \
-	/usr/share/ublue-os/plasma/plasma-org.kde.plasma.desktop-appletsrc \
-	/usr/share/ublue-os/plasma/plasmashellrc
 
 ### Remove Bazzite's Waydroid integration
 

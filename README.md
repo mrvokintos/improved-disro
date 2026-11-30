@@ -16,7 +16,7 @@ ghcr.io/mrvokintos/improved-distro:latest
 
 В образ уже входят:
 
-- Brave Browser и минималистичный Brave Origin;
+- Helium (`helium-bin` из COPR `imput/helium`) и минималистичный Brave Origin;
 - Firefox с языковыми пакетами;
 - Visual Studio Code;
 - Discord;
@@ -39,10 +39,9 @@ ghcr.io/mrvokintos/improved-distro:latest
 
 - удалён Waydroid вместе с интеграцией Bazzite;
 - Firefox установлен как обычный RPM с включённым аппаратным декодированием NVDEC на NVIDIA;
-- дубликаты системных приложений (Firefox, Brave, VS Code, Discord) заблокированы для Flatpak;
+- Flatpak-версии Firefox, Brave Browser, VS Code и Discord заблокированы;
 - настроены права Docker: пользователи из группы `wheel` автоматически добавляются в группу `docker`;
 - отключены навязчивые уведомления об обновлении в Visual Studio Code;
-- добавлена команда `ujust restore-panels`, которая возвращает панели KDE Plasma и ярлыки на них к раскладке из образа;
 - добавлено исправление прокрутки для Logitech G502 X LS;
 - `/opt` сделан частью неизменяемого образа, чтобы приложения из RPM не теряли свои файлы после обновления системы.
 
