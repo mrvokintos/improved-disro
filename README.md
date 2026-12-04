@@ -19,7 +19,7 @@ ghcr.io/mrvokintos/improved-distro:latest
 - Helium (`helium-bin` из COPR `imput/helium`) и минималистичный Brave Origin;
 - Firefox с языковыми пакетами;
 - Visual Studio Code;
-- Discord;
+- Discord Phoenix (Linux development-сборка);
 - Telegram Desktop;
 - PortProtonQt;
 - Throne;
@@ -34,6 +34,8 @@ ghcr.io/mrvokintos/improved-distro:latest
 Оригинальный Times New Roman скачивается как четыре готовых `.ttf` из [репозитория шрифтов](https://github.com/misuchiru03/font-times-new-roman). Сборка закреплена на конкретном коммите и сверяет SHA-256 каждого файла с шрифтами из [Microsoft Core Fonts](https://sourceforge.net/projects/corefonts/files/the%20fonts/final/). Шрифты сразу устанавливаются в `/usr/share/fonts` и доступны OnlyOffice Flatpak. После обновления системы перезапустите редактор, если он был открыт.
 
 Во время каждой сборки загружается последний стабильный релиз Throne. Для установки используется официальный Fedora RPM, а его контрольная сумма сверяется с digest, опубликованным GitHub.
+
+Discord Phoenix обновляется при пересборке образа. [DiscordPhoenixPatcher](https://github.com/Vendicated/DiscordPhoenixPatcher) скачивает Linux-сборку с серверов Discord, сверяет SHA-256 по манифесту Discord и применяет патч. Версия патчера закреплена в `Containerfile`.
 
 Также в образе:
 
