@@ -5,6 +5,14 @@ set -euxo pipefail
 # Copy the contents of system_files/ of the git repo to /
 cp -avf "/ctx/system_files"/. /
 
+# Register the desktop file and icons shipped with Discord Phoenix.
+PHOENIX_DIR=/opt/discord-phoenix
+test -x "${PHOENIX_DIR}/DiscordDevelopment"
+install -Dm0644 "${PHOENIX_DIR}/share/applications/com.discord.libdiscord.desktop" \
+	/usr/share/applications/com.discord.libdiscord.desktop
+cp -a "${PHOENIX_DIR}/share/icons/." /usr/share/icons/
+ln -s discord-phoenix /usr/bin/discord
+
 ### Install packages
 
 # Packages can be installed from any enabled yum repo on the image.
@@ -20,14 +28,6 @@ dnf5 remove -y waydroid
 # repositories for the build and disable them in the finished image.
 dnf5 -y copr enable boria138/portproton
 dnf5 -y copr enable imput/helium
-
-# Install the latest official Discord RPM.
-DISCORD_RPM=$(mktemp --suffix=.rpm)
-curl --location --fail --silent --show-error --retry 3 \
-	--output "${DISCORD_RPM}" \
-	'https://discord.com/api/download?platform=linux&format=rpm'
-dnf5 install -y "${DISCORD_RPM}"
-rm -f "${DISCORD_RPM}"
 
 # Epson gates these packages behind an interactive license page, so keep the
 # exact vendor RPMs in the build context and verify them before installation.
@@ -71,6 +71,10 @@ dnf5 install -y \
 	sane-backends \
 	sane-backends-drivers-scanners \
 	skanpage
+
+# Phoenix is unpacked directly, so verify its shared libraries after the RPM transaction.
+PHOENIX_LIBRARIES=$(ldd "${PHOENIX_DIR}/bin/DiscordDevelopment")
+[[ ${PHOENIX_LIBRARIES} != *'not found'* ]]
 
 # Download the four original Times New Roman TTFs directly. Their SHA-256
 # hashes match the files in Microsoft's verified Core Fonts archive.
