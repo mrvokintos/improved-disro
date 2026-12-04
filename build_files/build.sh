@@ -50,7 +50,6 @@ dnf5 install -y \
 # finished image and are enabled only for this transaction.
 dnf5 install -y \
 	--enable-repo=brave-browser,code,docker-ce-stable \
-	alsa-lib \
 	brave-origin \
 	ckb-next \
 	code \
@@ -68,13 +67,14 @@ dnf5 install -y \
 	jq \
 	julietaula-montserrat-fonts \
 	liberation-fonts-all \
-	libxkbcommon \
-	libxkbcommon-x11 \
 	portprotonqt \
-	pulseaudio-libs \
 	sane-backends \
 	sane-backends-drivers-scanners \
 	skanpage
+
+# Phoenix is unpacked directly, so verify its shared libraries after the RPM transaction.
+PHOENIX_LIBRARIES=$(ldd "${PHOENIX_DIR}/bin/DiscordDevelopment")
+[[ ${PHOENIX_LIBRARIES} != *'not found'* ]]
 
 # Download the four original Times New Roman TTFs directly. Their SHA-256
 # hashes match the files in Microsoft's verified Core Fonts archive.
